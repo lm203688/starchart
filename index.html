@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: The Star Chart - a calm star-placement logic puzzle for iPhone and iPad. Place one star in every row, column and shaded region; no two stars may touch. 90 charts in six chapters plus a fresh daily chart. Offline, premium, no ads, no in-app purchases.">
+<title>The Star Chart - A Star-Placement Logic Puzzle</title>
+<style>
+  @font-face { font-family:"Star Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Star Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Star Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Star Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Star Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0a1024; --bg2:#111b35; --panel:rgba(20,31,58,.94); --panel2:rgba(29,43,77,.88); --line:#3c527c;
+    --gold:#ffd166; --gold-hi:#fff0bf; --brass:#b88a4a; --paper:#efe6cf; --paper-hi:#fbf4df; --ink:#172033; --red:#9c2f3d; --red-hi:#ffb4a2; --teal:#6ee7d8; --text:#f5efe2; --muted:#cdd6e3; --dim:#9fb0c8; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Star Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(740px 520px at 82% 0%, rgba(255,209,102,.16), transparent 64%),
+    radial-gradient(620px 500px at 4% 24%, rgba(110,231,216,.11), transparent 66%),
+    radial-gradient(900px 620px at 50% 98%, rgba(35,55,104,.62), transparent 68%),
+    linear-gradient(180deg, #060a1b 0%, #111b35 54%, #050817 100%); }
+  .rules { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.55; background-image:
+    repeating-linear-gradient(180deg, rgba(110,160,230,.06) 0 1px, transparent 1px 62px),
+    repeating-linear-gradient(90deg, rgba(110,160,230,.045) 0 1px, transparent 1px 62px); }
+  .stars { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.7; background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,240,191,.9), transparent 100%),
+    radial-gradient(1.2px 1.2px at 84% 12%, rgba(255,240,191,.8), transparent 100%),
+    radial-gradient(1.6px 1.6px at 72% 34%, rgba(255,240,191,.7), transparent 100%),
+    radial-gradient(1.2px 1.2px at 18% 62%, rgba(255,240,191,.65), transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 72%, rgba(255,240,191,.8), transparent 100%),
+    radial-gradient(1.2px 1.2px at 8% 88%, rgba(255,240,191,.7), transparent 100%); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(10,16,36,.93); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Star Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(255,209,102,.22); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.22em; color:var(--gold-hi); font-weight:400; font-family:"Star Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Star Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:68px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Star Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--gold); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.4vw,104px); line-height:.86; letter-spacing:.005em; font-weight:900; color:#fff8ec; text-shadow:0 0 36px rgba(255,209,102,.22); }
+  h1.title span { display:block; color:var(--gold); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Star Mono",monospace; font-size:12px; letter-spacing:.06em; color:#ffe9bf; }
+  .alert-line i { width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:610px; color:#f5e9d4; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(20,31,58,.84); padding:5px 12px; font-family:"Star Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#f5efe2; }
+  .chips li.c { border-color:rgba(255,209,102,.68); color:var(--gold-hi); } .chips li.r { border-color:rgba(255,180,162,.55); color:var(--red-hi); } .chips li.a { border-color:rgba(110,231,216,.62); color:var(--teal); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Star Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:var(--gold); color:#1a1206; border-color:var(--gold); box-shadow:0 0 26px rgba(255,209,102,.2); }
+  .btn.ghost { color:var(--gold-hi); background:rgba(255,209,102,.07); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Star Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -7%; background:radial-gradient(circle, rgba(255,209,102,.2), rgba(110,231,216,.12) 55%, transparent 73%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:14px; border:1px solid rgba(255,209,102,.62); box-shadow:0 0 0 1px rgba(255,240,191,.16), 0 22px 54px rgba(0,0,0,.7); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(255,240,191,.5); }
+  .star-ribbon { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); z-index:2; width:78px; height:78px; border-radius:50%; display:grid; place-items:center; background:#1d2b4d; border:3px solid var(--gold); box-shadow:0 0 34px rgba(255,209,102,.55), 0 12px 34px rgba(0,0,0,.55); }
+  .star-ribbon b { width:40px; height:40px; background:var(--gold); clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); box-shadow:0 0 22px var(--gold); }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Star Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:#fff8ec; }
+  .section-head p { margin:0; color:var(--muted); max-width:860px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:.85; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--gold-hi); } .loop .panel p { margin:0; color:#f5e9d4; font-size:15px; }
+  .loop .num { font-family:"Star Mono",monospace; display:inline-block; padding:2px 7px; color:#1a1206; background:var(--gold); font-size:13px; margin-bottom:10px; }
+  .proof-strip { margin-top:20px; border:1px solid var(--line); background:linear-gradient(90deg, rgba(239,230,207,.97), rgba(239,230,207,.9)); color:var(--ink); padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; position:relative; overflow:hidden; }
+  .proof-strip::before { content:""; position:absolute; left:34px; top:0; bottom:0; width:2px; background:rgba(156,47,61,.45); }
+  .proof-strip .eq { font-family:"Star Mono",monospace; font-size:clamp(20px,3vw,30px); letter-spacing:.03em; padding-left:24px; }
+  .proof-strip .eq b { color:var(--red); }
+  .proof-strip small { font-family:"Star Mono",monospace; font-size:11px; letter-spacing:.08em; color:#4b5668; text-transform:uppercase; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff8ec; }
+  .copy p { color:#f5e9d4; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#f5e9d4; } .copy li { margin-bottom:8px; } .copy li b { color:var(--gold-hi); }
+  .copy .eyebrow { font-family:"Star Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(255,209,102,.58); background:linear-gradient(180deg, rgba(29,43,77,.96), rgba(10,16,36,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(255,209,102,.1); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(10,16,36,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Star Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.1em; }
+  .chapter b { display:block; color:#fff8ec; font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--gold); } .chapter.c2 { border-top:2px solid #fff0bf; } .chapter.c3 { border-top:2px solid #b88a4a; }
+  .chapter.c4 { border-top:2px solid #6ee7d8; } .chapter.c5 { border-top:2px solid #8ea2c4; } .chapter.c6 { border-top:2px solid #ffb4a2; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(20,31,58,.8); }
+  .stat b { display:block; font-family:"Star Mono",monospace; font-size:32px; color:var(--gold-hi); line-height:1; font-weight:400; } .stat span { font-family:"Star Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(20,31,58,.84); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(255,209,102,.24); } .gallery figcaption { padding:8px 4px 3px; font-family:"Star Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#f5e9d4; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--teal); } .modes .panel:nth-child(3)::before { background:var(--brass); }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:700px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#f5efe2; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="rules"></div><div class="stars"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Star Chart icon"><span>STAR CHART<small>COMPILE ERRORS / VOLUME II / BOOK 15</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#chapters">Six chapters</a><a href="#gallery">Screens</a><a href="#daily">Daily chart</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 15</div>
+    <h1 class="title">STAR<span>CHART</span></h1>
+    <div class="alert-line"><i></i>ONE STAR IN EVERY ROW, COLUMN AND REGION. - SIX CHAPTERS, 90 CHARTS</div>
+    <p class="lede">A pre-dawn observatory ledger, and pale-gold stars against deep midnight ink. Every row, every column and every shaded region must hold exactly one star. No two stars may touch, even at a corner. A few pinned stars survive on each damaged chart; restore the missing ones. Tap a square to cycle empty, star and cross. No guessing, no timer, one answer per chart.</p>
+    <ul class="chips"><li class="c">90 charts</li><li class="r">Six chapters</li><li class="a">8 Ledger Notes</li><li>366 daily charts</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the charts</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Chart one fresh: a five-by-five star chart with four pinned gold stars and shaded regions">
+    <img class="shift" src="web/shots/shot-03.jpg" alt="Chart eight midway: gold stars and pale crosses with live star count and tap count">
+    <div class="star-ribbon" aria-hidden="true"><b></b></div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Read the lines. Place one star. Keep them apart.</h2><p>Each chart is a grid of five, six or seven rows and columns, divided into N connected shaded regions of N squares each. Every region is separated by a thick dark border and a muted tint, so regions read by shape as well as colour. A few cells start with pinned gold stars. Your job is to place the missing stars so that every row, every column and every shaded region holds exactly one star, and no two stars touch horizontally, vertically or diagonally. Every campaign chart and every daily chart was generated with one answer and re-checked by an independent solver that confirms that answer is unique.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Read rows, columns and regions</h3><p>Each row needs exactly one star. Each column needs exactly one star. Each shaded region needs exactly one star. Pinned stars are already correct and never move; tap one and the chart replies CHARTED STARS ARE FIXED. READ THE LINES. without costing a tap. Stars may not touch horizontally, vertically or diagonally, not even at a corner.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Tap a square to cycle star, cross, empty</h3><p>Tap an empty square once for a star, again for a cross, again to clear it. Every non-pinned tap counts on the chart, shown as TAPS used out of the budget. Crosses are your own marking notes and do not affect whether a chart is legal. UNDO restores the last square to its previous state and refunds one tap. RESTART returns the opening chart with only the pinned stars.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Restore the chart</h3><p>When every row, column and region holds one star and no two stars touch, the chart is restored. Place missing stars with no wrong taps for STRAIGHT CHART at par, finish within six extra taps for STEADY CHART, or finish inside the budget for CLOUDED CHART. The budget is par plus ten. If taps run out first, the card reads TAPS SPENT; UNDO or RESTART is always available.</p></div>
+  </div>
+  <div class="proof-strip">
+    <div class="eq">5 x 5 <b>&nbsp; / &nbsp;</b> 4 PINNED <b>&nbsp; -&gt; &nbsp;</b> PAR 1</div>
+    <small>Chart 1 / 5 x 5 / par 1 / budget 11 / HINT: ROW 4 COL 4: PLACE A STAR HERE.</small>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Campaign charts</span></div><div class="stat"><b>6</b><span>Chapters</span></div><div class="stat"><b>8</b><span>Ledger Notes</span></div><div class="stat"><b>366</b><span>Daily charts</span></div></div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six chapters</div><h2>From a five-by-five evening chart to a seven-by-seven dawn.</h2><p>Each chapter holds fifteen charts. First Watch opens on five-by-five charts with two to four pinned stars. The Lantern Hour and The Long Meridian widen to six-by-six with two to four pinned stars. The Spent Moon, The Polar Glass and Before Dawn grow to seven-by-seven, three to six pinned stars, and ask for longer lines of deduction across seven shaded regions. Every chart was generated from a planted non-touching star plan and accepted only when a solver pointed to exactly one answer; the independent verifier then re-checked all 90 campaign charts and all 366 daily charts.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>CHAPTER I / 15 CHARTS / 5 x 5</span><b>First Watch</b><small>Evening. Two to four pinned stars; one to three missing stars.</small></div>
+    <div class="chapter c2"><span>CHAPTER II / 15 CHARTS / 6 x 6</span><b>The Lantern Hour</b><small>Midnight. Six by six, thirty-six squares and two to three missing stars.</small></div>
+    <div class="chapter c3"><span>CHAPTER III / 15 CHARTS / 6 x 6</span><b>The Long Meridian</b><small>Late watch. Two to four missing stars and sparse pinned anchors.</small></div>
+    <div class="chapter c4"><span>CHAPTER IV / 15 CHARTS / 7 x 7</span><b>The Spent Moon</b><small>Deep night. Seven by seven, seven regions and one to three missing stars.</small></div>
+    <div class="chapter c5"><span>CHAPTER V / 15 CHARTS / 7 x 7</span><b>The Polar Glass</b><small>Cold hour. Seven by seven and two to four missing stars.</small></div>
+    <div class="chapter c6"><span>CHAPTER VI / 15 CHARTS / 7 x 7</span><b>Before Dawn</b><small>Last light. Seven by seven and three to four missing stars.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A midnight observatory that fits in one hand.</h2><p>Deep navy squares are shaded by muted region tints and split by thick dark boundaries. Placed stars are five-point gold polygons with a soft halo; pinned stars carry a thin teal frame; crosses are pale diagonal strokes. The message line above the controls names the first conflict in words as well as colour.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="The Star Chart title screen with a five-by-five star emblem"><figcaption>The Star Chart / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Chart one fresh: a five-by-five chart with four pinned stars"><figcaption>Chart 1 / First Watch</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Chart eight midway with one placed star and three crosses"><figcaption>Chart 8 / midway</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Chart restored overlay showing STRAIGHT CHART at par"><figcaption>Chart restored / straight chart</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Chapter two chart sixteen on a six-by-six grid"><figcaption>Chapter II / The Lantern Hour</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Chapter five chart sixty-one on a seven-by-seven grid"><figcaption>Chapter V / The Polar Glass</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Chart ninety on a seven-by-seven grid midway through the solve"><figcaption>Chart 90 / Before Dawn</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="Chart Index with six chapter tabs and fifteen chart tiles carrying rating badges"><figcaption>Chart Index / six chapters</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="Ledger Notes screen with four open note cards"><figcaption>Ledger Notes / eight notes</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Ledger note detail on cream paper reading Cloud on the Glass"><figcaption>Ledger Note / Cloud on the Glass</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="How to Read a Star Chart manual with five rules on a cream paper card"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily chart for 1 January 2027 on a five-by-five grid"><figcaption>Daily chart / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily chart</div>
+    <h3>One fresh sky every day.</h3>
+    <p>Each calendar date picks its own grid, regions and unique answer from a fixed seed, so every player receives the same chart on the same day. All 366 dates from 1 January 2027 through 1 January 2028 are covered, cycling five-by-five, six-by-six and seven-by-seven tiers. There is no streak to lose and no timer to beat. The opening daily, 1 January 2027, is five by five with three pinned stars, par 2 and budget 12; HINT at the opening reads ROW 2 COL 3: PLACE A STAR HERE. The closing daily, 1 January 2028, is seven by seven with par 4 and budget 14.</p>
+    <ul><li><b>Ledger Notes:</b> eight original notes from the night ledger, each with a title and a short essay. Restoring charts 1, 12, 26, 40, 54, 68, 80 and 90 files The Night Ledger, The Brass Meridian, A Missing Hour, The Cartographer's Dish, Cloud on the Glass, The Silent Printer, The Polar Glass and Before Dawn.</li><li><b>STRAIGHT CHART, STEADY CHART or CLOUDED CHART:</b> a clean solve at par earns STRAIGHT CHART, within six extra taps earns STEADY CHART, and anywhere inside the budget earns CLOUDED CHART. Every chart can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Soft clicks, reed turns and bell arpeggios are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily chart screen for 1 January 2027 on a five-by-five grid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for careful reading</div><h2>Small enough for a coffee break. Deep enough for a long evening watch.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>One answer per chart</h3><p>Every campaign chart was grown from a planted non-touching star placement, with N connected equal regions built around it and a sparse pin set chosen to force one answer. A completely independent brute-force solver then re-checked all 90 campaign charts and all 366 daily charts with a different algorithm, and every one had exactly one completion matching the stored solution.</p><small>All 90 campaign charts and 366 daily charts are verified unique by an independent solver.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every chart gives ten spare taps beyond par, so the budget is par plus ten. If the limit is reached, UNDO restores the previous square and refunds one tap, while RESTART returns the opening chart. HINT highlights the first solution star that is not yet placed and names its row and column, without placing the star or charging a tap.</p><small>Unlimited undo, restart and hints. No chart is ever locked out.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 charts, 366 daily charts and eight Ledger Notes live on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap.</p><small>All chapters, charts, notes and rules are original puzzle fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The dome is quiet. Place the first star.</h2><p>No real observatory, archive or historical star catalogue appears in The Star Chart. Just ninety fictional night charts, five short rules and eight notes waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 The Star Chart / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

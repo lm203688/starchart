@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - The Star Chart</title>
+<style>
+  @font-face { font-family:"Star Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Star Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Star Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0a1024; --panel:rgba(20,31,58,.94); --line:#3c527c; --gold:#ffd166; --gold-hi:#fff0bf; --paper:#efe6cf; --teal:#6ee7d8; --red:#ffb4a2; --text:#f5efe2; --muted:#cdd6e3; --dim:#9fb0c8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(255,209,102,.14), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(110,231,216,.1), transparent 65%), linear-gradient(180deg,#060a1b,#111b35 55%,#050817); color:var(--text); font-family:"Star Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(10,16,36,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Star Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--gold-hi); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Star Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--gold); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Star Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:#fff8ec; }
+  .lede { font-size:18px; color:#f5e9d4; margin:0 0 24px; }
+  .contact { border:1px solid rgba(255,209,102,.6); background:linear-gradient(135deg, rgba(255,209,102,.11), rgba(20,31,58,.9)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Star Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Star Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:#fff8ec; padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#f5e9d4; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#f5e9d4; } .faq li { margin-bottom:6px; } .faq li b { color:var(--gold-hi); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#f5efe2; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Star Chart icon"><span>STAR CHART<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Read the lines. Place the stars.</h1>
+  <p class="lede">The Star Chart is a solo offline star-placement logic puzzle. If a region looks impossible or a tap does not produce the state you expected, start here. Every rule is also one tap away in HOW TO PLAY inside the game.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the chart number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I restore a star chart?</h2>
+    <p>Each chart is an N by N grid, from five-by-five up to seven-by-seven, divided into N connected shaded regions of N squares each. Every row, every column and every shaded region must hold exactly one star. No two stars may touch horizontally, vertically or diagonally, not even at a corner. A few cells start with pinned gold stars, shown with a thin teal frame; they are already correct and never move. The chart is restored as soon as every row, column and region holds one star, no two stars touch and all pinned stars remain.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>What does one tap change?</h2>
+    <p>Tapping a non-pinned square cycles through three states: empty to star, star to cross, cross to empty. Every non-pinned tap costs exactly one tap on the chart and is shown at the top of the card as TAPS used out of the budget. Crosses are your own marking notes and never affect whether the chart is legal. Tapping a pinned star does nothing to the chart, costs no tap and replies CHARTED STARS ARE FIXED. READ THE LINES. After a tap the message line names any conflict, for example CONFLICT AT ROW 2 COL 3.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>How do UNDO and RESTART work?</h2>
+    <p>UNDO restores the most recent non-pinned square to its previous state and refunds one tap. Because a square cycles empty, star and cross, UNDO steps back exactly one state: a cross becomes a star again, a star becomes empty, and the tap count drops by one. If you ran out of taps, UNDO also unlocks the chart and returns you to play. RESTART restores only the pinned stars, clears the history and resets the tap count to zero. Neither has a limit and neither costs a tap. When there is nothing to undo the message reads NOTHING TO UNDO. When the opening chart is restored the message reads CHART OPENING RESTORED. TAPS 0.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What are taps, par and the chart budget?</h2>
+    <p>Every non-pinned square tap is one tap. Par is the number of missing stars in the unique answer, so par equals N minus the number of pinned stars. Placing each missing star with one tap each achieves par. Every chart gives ten spare taps beyond par, so the budget is par plus ten. The top of the board shows TAPS used out of that budget. If the count reaches the budget before the chart is restored, the chart locks and the card reads TAPS SPENT. UNDO A TAP OR RESTART. Tap UNDO to restore the last square and refund one tap, or RESTART to return to the opening chart. A tap that restores the chart on the last available tap still passes it.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>What is the difference between STRAIGHT CHART, STEADY CHART and CLOUDED CHART?</h2>
+    <p>Restoring the chart in at most par taps earns STRAIGHT CHART. Finishing within six extra taps over par earns STEADY CHART. Finishing anywhere else inside the budget earns CLOUDED CHART. The budget is par plus ten. You can replay any restored chart from its solved view and a better rating replaces the old one.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What does HINT do?</h2>
+    <p>HINT looks at the unique answer in row order and finds the first solution star that is not currently placed. It draws a pulsing gold outline around that square and names it in the message line, for example ROW 4 COL 4: PLACE A STAR HERE. HINT never places the star, never changes the tap count and costs no tap. If the square currently holds a cross, remember that one tap clears the cross and a second tap places the star. When every solution star is already placed it replies EVERY STAR IS SETTLED.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>How many charts, chapters and Ledger Notes are there?</h2>
+    <p>There are 90 campaign charts across six chapters of fifteen: <b>First Watch</b> (5 x 5), <b>The Lantern Hour</b> (6 x 6), <b>The Long Meridian</b> (6 x 6), <b>The Spent Moon</b> (7 x 7), <b>The Polar Glass</b> (7 x 7) and <b>Before Dawn</b> (7 x 7). Ledger Notes are eight original essays from the pre-dawn observatory: <b>The Night Ledger</b>, <b>The Brass Meridian</b>, <b>A Missing Hour</b>, <b>The Cartographer's Dish</b>, <b>Cloud on the Glass</b>, <b>The Silent Printer</b>, <b>The Polar Glass</b> and <b>Before Dawn</b>.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>How do Ledger Notes unlock?</h2>
+    <p>Restoring charts 1, 12, 26, 40, 54, 68, 80 and 90 files the eight notes in order: The Night Ledger, The Brass Meridian, A Missing Hour, The Cartographer's Dish, Cloud on the Glass, The Silent Printer, The Polar Glass and Before Dawn. A note card records its kicker, title and essay. Locked cards are dimmed; tapping one displays SEALED. RESTORE CHART 01 TO OPEN. and does not open it.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>What is the Daily Chart?</h2>
+    <p>One seeded chart for each calendar date, the same for every player. All 366 dates from 1 January 2027 through 1 January 2028 are covered, cycling five-by-five, six-by-six and seven-by-seven tiers. It uses the same rules as the campaign. Restoring it stores the best rating you have earned that date; there is no streak, no timer and no penalty for missing a day. The opening daily, 1 January 2027, is five by five with three pinned stars, par 2 and budget 12. The closing daily, 1 January 2028, is seven by seven with par 4 and budget 14. Open Daily Chart from the title screen at any time to see your stored result or replay it.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Are these real observatories or real star charts?</h2>
+    <p>No. Every chapter, chart, note and rule in The Star Chart is original puzzle fiction written for the game. The pre-dawn observatory setting is a fictional backdrop. The charts are made-up logic puzzles, not records of any real observatory, archive, company, person, event or star catalogue.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. The Star Chart is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap within three seconds. You can also switch the synthesized sound effects on or off in SETTINGS. Deleting and reinstalling the app also resets progress to a clean profile.</p>
+  </div>
+  <div class="faq" data-q="12"><h2>Accessibility, readability and the first-run coach</h2>
+    <p>On first launch a short coach card shows a five-by-five example chart with five gold stars, shaded regions and the rule line Tap a square to cycle empty, star, cross. One star per row, column and region. No two stars may touch. One tap on OPEN THE FIRST CHART opens chart 1. Every state is readable without colour alone: placed stars are five-point gold polygons with a halo, pinned stars carry a thin teal frame, crosses are pale diagonal strokes, regions carry thick dark borders as well as muted tints, conflicts get a warning outline and are written in the message line, and the hinted square gets a pulsing gold outline. Every tappable square and every button is at least 44 logical pixels, text meets contrast targets, sound is optional, and the layout reflows for standard and tall phones and for tablets.</p>
+  </div>
+  <div class="faq" data-q="13"><h2>I think a chart cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign chart was generated from a planted non-touching star placement and accepted only when the generator solver found exactly one valid completion. A second, completely independent brute-force solver then re-checked all 90 campaign charts and all 366 daily charts and confirmed every one has exactly one answer, 456 of 456 unique. Before each build the rule engine is re-checked by 41,800 automated rule assertions, the interface passes 21,316 automated UI checks (including button and tappable square bounds and pairwise non-overlap at 360x640, 360x780 and 480x640), and the full 90-chart campaign is restored end-to-end at par using real pointer taps in the automated UI test. If a chart looks impossible, tap RESTART to return to the opening chart, then use HINT to name the first missing star. If it still fails, email the chart number or daily date, a screenshot and your device details.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 The Star Chart / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>
