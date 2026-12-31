@@ -6,16 +6,16 @@
 - Version: 1.0.
 - Bundle ID: com.lixing.compileerrorsstarchart.
 - SKU: starchart-ios-001.
-- App Apple ID: not yet created.
-- Public App Store link: not yet assigned.
-- App Store Connect version ID: not yet created.
-- Submission ID: not yet created.
-- State: not submitted; M2 complete locally, awaiting M3.
-- Stage: M2 packaging and local validation complete. M3 has not started.
-- Platform target: iPhone and iPad, iOS 16.0+, Godot 4.8, planned Xcode 27 / iOS 27 SDK signed archive.
+- App Apple ID: 6854475370.
+- Public App Store link: https://apps.apple.com/app/id6854475370 (assigned when released).
+- App Store Connect version ID: 900623ee-530c-4b39-8400-7725251ab439.
+- Submission ID: f98e5808-c14d-4239-b207-0ccc02de15f6.
+- State: WAITING_FOR_REVIEW; submitted 2026-12-31T04:13:06Z.
+- Stage: M3 complete. Version 1.0 submitted for review; binary and metadata frozen while in review.
+- Platform target: iPhone and iPad, iOS 16.0+, Godot 4.8, Xcode 27 / iOS 27 SDK signed archive.
 - Price: USD 2.99 premium; supply all territories except mainland China.
-- Repository: planned https://github.com/lm203688/starchart (not yet created).
-- Pages: planned https://lm203688.github.io/starchart/ (not yet published).
+- Repository: https://github.com/lm203688/starchart.
+- Pages: https://lm203688.github.io/starchart/ (root, privacy.html and support.html all HTTP 200).
 
 ## M1 local verification completed
 
@@ -38,20 +38,20 @@
 - Validation: `PAGES PASS: 3 pages, 12 gallery shots, ASCII guard, icon, 14 store frames, 42 captures (std/tall/wide), export preset, docs`; shared quality gate `SUMMARY fails=0 warns=0` (all checks PASS); metadata lengths name 30, subtitle 27, promo 138, keywords 77, description 2050 chars, all ASCII.
 - Gate log M2: PASS local packaging and validators. Contact sheets inspected by eye; store frames 14/14 hash-unique; iPhone-01 is chart 8 live gameplay with HUD; web/icon.png identical to assets/icon.png.
 
-## M3 release plan (not started)
+## M3 release execution (complete)
 
-- GitHub repository and Pages publication; verify root, privacy and support pages return HTTP 200.
-- Review recording and Guideline 2.1 notes hardening.
-- Xcode 27 / iOS 27 SDK archive and upload.
-- App Store Connect record, bundle registration, metadata, price, age rating, privacy questionnaire, availability and screenshots.
-- Pre-submit assertions, then submit version 1.0 for review.
+- GitHub repository and Pages published; root, privacy and support pages all return HTTP 200.
+- Review recording: 95.85 s, 720x1280, H.264; uploaded as review attachment fadf8a38-930a-40f0-ad85-a4665fd71876 with assetDeliveryState COMPLETE. Final review notes 3,934 ASCII characters including the seven Guideline 2.1 answers; demoAccountRequired false.
+- Signed archive: workflow run 52897561054 succeeded on xcode-27 (Xcode 27 / iOS 27 SDK). Build 1 ID 5469216f-469c-47a8-a9f8-6d41d1cb1600 is VALID, minOs 16.0, usesNonExemptEncryption false, and bound to version 1.0.
+- App Store Connect: App ID 6854475370, version 1.0 record 900623ee-530c-4b39-8400-7725251ab439, price USD 2.99, categories GAMES / GAMES_PUZZLE / GAMES_BOARD, age rating 4+, 14/14 screenshots COMPLETE, Data Not Collected published, 174 territories available with only CHN off.
+- Submitted through reviewSubmissions: submission f98e5808-c14d-4239-b207-0ccc02de15f6, submitted 2026-12-31T04:13:06Z; submission and version both read back WAITING_FOR_REVIEW.
 
 ## Gate log
 
 1. PASS M1: playable Godot prototype, rule/UI/level verification and 42 captures.
-2. IN PROGRESS M2: store frames, web gallery, three pages, web facts, metadata draft, export preset, CI workflow and local validators.
-3. PENDING M3.
-4. PENDING release: read-only monitoring until Apple returns a verdict. On READY_FOR_SALE share the assigned App Store link, perform the Windows local backup to the StarChart folder under the existing iOS game backup root on the user's Desktop, and calibrate the postmortem with real App Store data. On rejection read the reason read-only and prepare a corrected version.
+2. PASS M2: store frames, web gallery, three pages, web facts, metadata draft, export preset, CI workflow and local validators.
+3. PASS M3: repository, Pages, review recording attachment, Xcode 27 signed archive and upload, App Store Connect setup, pre-submit assertions and submission WAITING_FOR_REVIEW.
+4. IN PROGRESS release: read-only monitoring until Apple returns a verdict. On READY_FOR_SALE share the assigned App Store link https://apps.apple.com/app/id6854475370, perform the Windows local backup to the StarChart folder under the existing iOS game backup root on the user's Desktop, and calibrate the postmortem with real App Store data. On rejection read the reason read-only and prepare a corrected version.
 
 ## Constraints
 
