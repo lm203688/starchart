@@ -140,3 +140,56 @@ Let a chart be `(N, R, G)` where `N in {5, 6, 7}`, `R: [0..N-1]^2 -> [0..N-1]` i
 - PASS M3: xcode-27 archive run 52897561054 success; signed IPA exported, verified and uploaded to App Store Connect; build 1 ID 5469216f-469c-47a8-a9f8-6d41d1cb1600 VALID, minOs 16.0, usesNonExemptEncryption false; bound to version 1.0.
 - PASS M3: App ID 6854475370; price USD 2.99; GAMES / GAMES_PUZZLE / GAMES_BOARD; 4+; 14/14 screenshots COMPLETE; Data Not Collected published; 174 territories available with only CHN off.
 - PASS M3: submitted via reviewSubmissions; submission f98e5808-c14d-4239-b207-0ccc02de15f6 submitted 2026-12-31T04:13:06Z; submission and version both read back WAITING_FOR_REVIEW.
+
+## 10. Retrospective and Book 16 acceptance gates
+
+Status: pre-launch retrospective based only on verified production facts. All market, conversion and retention statements remain hypotheses until App Store Connect reports real launch data.
+
+### 10.1 Verified facts
+
+- Data: 90 campaign charts plus 366 daily charts; independent exhaustive verifier reported `VERIFY OK: campaign 90/90, daily 366/366, total 456, all unique`.
+- Rules: 41,800 assertions, 0 failures. UI smoke: 21,316 assertions, 0 failures, including pointer solves of all 90 campaign charts at par plus daily date paths.
+- M2: 42 deterministic captures (14 screens x 3 tiers), 14 hash-unique store frames (8 iPhone 6.9-inch, 6 iPad 13-inch), 12 gallery shots; `PAGES PASS`; shared quality gate `SUMMARY fails=0 warns=0`.
+- M3: repository lm203688/starchart main d276a636 after docs sync; CI run 52899818034 success; Pages built; root, privacy.html and support.html all HTTP 200.
+- Recording: review-lab run 52894624460 success; original artifact trimmed to 95.85 s, 720x1280, 20 fps, 1,158,964 bytes, md5 c532638944812f93791608e272af487a; ASC attachment fadf8a38-930a-40f0-ad85-a4665fd71876 COMPLETE; notes 3,934 ASCII chars, demoAccountRequired false.
+- Archive: first dispatch run 52894548305 was cancelled after about 15 minutes with no runner assigned while another repo job occupied an xcode-27 runner; direct re-dispatch run 52897561054 succeeded in about 3.5 minutes on runner GitHub Actions 1000105226 while another job used runner 1000105225.
+- Build: 5469216f-469c-47a8-a9f8-6d41d1cb1600, version 1, VALID, minOs 16.0, usesNonExemptEncryption false, bound to version 1.0.
+- ASC: App ID 6854475370; price USD 2.99; categories GAMES / GAMES_PUZZLE / GAMES_BOARD; age rating 4+; 14/14 screenshots COMPLETE; Data Not Collected published; 174 territories available with only CHN off.
+- Submission: f98e5808-c14d-4239-b207-0ccc02de15f6, submitted 2026-12-31T04:13:06.646Z; submission and version both read back WAITING_FOR_REVIEW.
+
+### 10.2 What worked
+
+- Pinned-star star-placement logic gave a fresh family outside the Latin-square and shading groups, with one-glance rules and natural visual stars/crosses.
+- Independent exhaustive enumerator stayed separate from the generator solver and checked all 456 charts before any UI work.
+- Data-driven captures produced 42 unique images and 14 exact-size store frames in one pass; first iPhone frame used live chart 8 gameplay with HUD.
+- Review recording driver covered coach, conflict, undo, budget lock, hint, par clean solve, larger charts, notes, manual, daily and settings in one take; trimming with blackdetect and spot-checking five frames caught the long black tail.
+- Pre-submit script re-read server state (notes, attachment state, screenshots, 174/175 availability, build binding) and caught nothing false; the submission flow reached WAITING_FOR_REVIEW on the first PATCH.
+
+### 10.3 Friction and fixes to carry forward
+
+- `xcode-27` runner contention: the first archive run queued while another repo job ran and was cancelled at about 15 minutes; a second dispatch was needed after the runner freed. Next book: before dispatch, check other repository runs and prefer a quiet window; never edit YAML or dispatch duplicates in the first minutes; expect either quick pickup or a long queue. If queued past 10 minutes, verify runner activity elsewhere rather than cancelling blindly.
+- Re-uploading the workflow file on every deploy creates a new commit in followdeck-ios and triggers its heavy CI, competing for the same runner. Next book: write the workflow once, then dispatch the existing workflow directly; avoid repeated PUT.
+- `setup.py` readback displayed subtitle and privacy as None because it read `ids["info"]` instead of `ids["iloc"]`; ASC data was correct. Next book: unify IDs in one readback helper and assert against the same localizations written.
+- Review notes are near the 4,000 cap (3,934); keep a programmed budget and append the recording paragraph before attachment upload.
+- Build-bound first-version 1.0 cannot accept `whatsNew`; omit it and verify by readback.
+- Transient GitHub DNS failures during polling resolved on retry; every poller should retry once and report observed state only.
+- ASC web-only steps remain App record, privacy publish, availability and build-upload-triggered record creation; keep them in one browser session.
+
+### 10.4 Hypotheses to calibrate only with real launch data
+
+- USD 2.99 premium Star Battle positioning will convert without a free trial; verify via product page views, downloads and proceeds.
+- Six-chapter 90-chart ladder plus daily chart and eight press notes will support retention; verify via sessions, daily play and crashes.
+- Deep midnight / pale-gold observatory visual system and first-frame live gameplay will lift conversion; verify from product page conversion data only.
+- None of the above is claimed as proven before launch.
+
+### 10.5 Book 16 M0-M3 acceptance gates
+
+1. M0: read this retrospective first; pick a puzzle family not used in Books 01-15 (no Latin-square, shading, light-path, rotor, or star-placement repeat); document rejected alternatives and a fresh original fictional setting; write GDD with this checklist readback before coding.
+2. M0: generate 90 campaign puzzles and 366 daily puzzles; independent verifier must prove every stored puzzle has exactly one solution and matches it; if an in-house solver metric is used, cross-check it against brute force on small boards.
+3. M1: at least 30,000 rule assertions with 0 failures; pointer playthrough solves every campaign puzzle at par with 0 failures and covers daily date paths, undo, restart, hint, budget lock and save/load.
+4. M1 UI: every cell and button at least 44 logical px on 360-width base inside viewport and pairwise non-overlapping at 360x640, 360x780, 480x640; first move reachable within two taps; first-run coach <=120 chars.
+5. M2 visuals: 14 unique captures at each of three tiers, inspected by eye; 14 hash-unique store frames (8 iPhone 6.9-inch, 6 iPad 13-inch), first frame real gameplay with HUD; 3 web pages plus 12 gallery shots; web facts generated from source data; shared quality gate fails=0 warns=0; check_pages PASS with ASCII guard on pages, docs and scripts.
+6. M3 delivery: repository contains every tool CI invokes from commit 1; remote CI success and artifact verified; root/privacy/support 200; review-lab recording trimmed and visual-checked, attachment COMPLETE; notes 3,500-3,999 ASCII chars with seven Guideline 2.1 answers and no pending text, demoAccountRequired false.
+7. M3 archive/ASC: workflow pins xcode-27 with Xcode>=27 / iOS 27 SDK guard, Godot 4.8; IPA archive-export-verify-upload; Build VALID (minOs 16.0, usesNonExemptEncryption false) and bound; 14/14 screenshots COMPLETE; price schedule, published Data Not Collected, 174/175 territories with only CHN off; submit and read back both version and submission WAITING_FOR_REVIEW; freeze while in review.
+8. Release aftermath: on READY_FOR_SALE share link and perform Windows local backup (source, captures, store frames, metadata, pages, release artifacts, zip plus extracted, excluding .git/.godot/build caches and all secrets) to the existing backup root; update manifest and checksum JSON; calibrate the retrospective with real ASC data only.
+
